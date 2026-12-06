@@ -1,4 +1,5 @@
-﻿using BepInEx;
+﻿using System;
+using BepInEx;
 using BepInEx.Logging;
 using System.Security.Permissions;
 
@@ -7,13 +8,26 @@ using System.Security.Permissions;
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
 #pragma warning restore CS0618
 
-namespace TestMod;
+namespace RivuletInfiniteBreath;
 
-[BepInPlugin("com.author.testmod", "Test Mod", "0.1.0")]
-sealed class Plugin : BaseUnityPlugin
+[BepInPlugin("drWoof.RivuletInfiniteBreath", "Rivulet Infinite Breath", "1.0.0")]
+partial class Plugin : BaseUnityPlugin
 {
     public new static ManualLogSource Logger;
     private static bool IsInit;
+    private ModOptions Options;
+    
+    public Plugin()
+    {
+        try
+        {
+            Options = new ModOptions(this, Logger);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex);
+        }
+    }
 
     public void OnEnable()
     {
@@ -29,6 +43,12 @@ sealed class Plugin : BaseUnityPlugin
         IsInit = true;
 
         // Initialize assets, your mod config, and anything that uses RainWorld here
-        Logger.LogDebug("Hello world!");
+        On.Player.ctor += PlayerOnctor;
+        MachineConnector.SetRegisteredOI("drWoof.RivuletInfiniteBreath", Options);
+        //MachineConnector.SetRegisteredOI("drWoof.RivuletInfiniteBreath")
+        
+        Logger.LogDebug("Hello world! Rivulet Infinite Breath Time!");
     }
+    
+    
 }

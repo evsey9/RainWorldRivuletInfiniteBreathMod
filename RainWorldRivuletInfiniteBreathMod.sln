@@ -1,0 +1,17 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RivuletInfiniteBreath", "src\RivuletInfiniteBreath.csproj", "{2BC7E6F3-BEB9-4B93-BAF1-5A68C274795E}"
+
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2BC7E6F3-BEB9-4B93-BAF1-5A68C274795E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2BC7E6F3-BEB9-4B93-BAF1-5A68C274795E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2BC7E6F3-BEB9-4B93-BAF1-5A68C274795E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2BC7E6F3-BEB9-4B93-BAF1-5A68C274795E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
